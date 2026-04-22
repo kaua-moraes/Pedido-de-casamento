@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Quer casar comigo?</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #4a4a4a;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        color: #5a3e36;
+    }
+
+    .container-botoes {
+        display: flex;
+        gap: 20px;
+    }
+
+    button {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    /* Botão SIM */
+    #sim {
+        background-color: #ff7e5f;
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+    }
+
+    /* Botão NÃO */
+    #nao {
+        background-color: #ccc;
+        color: white;
+        position: absolute; /* Essencial para o efeito de fuga */
+    }
+
+    #foto {
+        width: 300px;
+        border-radius: 20px;
+        margin-top: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        display: none;
+    }
+</style>
+    </style>
+</head>
+<body>
+
+    <h1>Vitória, você aceita casar comigo?</h1>
+    <div>
+        <button onclick="aceitou()">Sim</button>
+        <button id="nao" onmouseover="fugir()">Não</button>
+    </div>
+    
+    <br>
+    <img id="foto" src="https://www.image2url.com/r2/default/images/1776866309132-d69837d7-7f73-4a70-ac64-91f4c7665dae.jpeg" alt="Sabia que iria aceitar!">
+
+    <script>
+        function fugir() {
+            var botaoNao = document.getElementById("nao");
+            botaoNao.style.top = Math.random() * window.innerHeight + "px";
+            botaoNao.style.left = Math.random() * window.innerWidth + "px";
+        }
+        function aceitou() {
+            document.getElementById("foto").style.display = "block";
+            alert("Eu sabia que aceitaria! ❤️");
+        }
+    </script>
+</body>
+</html>
